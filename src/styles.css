@@ -409,10 +409,10 @@ main {
 .attract-typewriter {
   width: 285px;
   flex: 0 0 285px;
-  filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.45));
-  mix-blend-mode: lighten;
+  filter: drop-shadow(0 26px 34px rgba(0, 0, 0, 0.55));
   transform: translateY(5px);
-  animation: typewriter-breathe 6s ease-in-out infinite;
+  will-change: translate;
+  animation: typewriter-float 6s ease-in-out infinite;
 }
 
 .attract-entry {
@@ -2432,10 +2432,10 @@ html:not([data-has-route-transition]) .stories-screen[data-motion='on'] .story-c
   }
 }
 
-@keyframes typewriter-breathe {
+@keyframes typewriter-float {
   0%,
-  100% { transform: translateY(5px); }
-  50% { transform: translateY(-8px); }
+  100% { translate: 0 0; }
+  50% { translate: 0 -16px; }
 }
 
 @keyframes story-arrive {
