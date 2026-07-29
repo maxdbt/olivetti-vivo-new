@@ -1,0 +1,7 @@
+{
+  "mode": "kiosk",
+  "defaultLocale": "it",
+  "idleTimeoutMs": 90000,
+  "warningDurationMs": 15000,
+  "releaseId": "prototype-2026-07-29"
+}
