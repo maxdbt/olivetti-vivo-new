@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 2,
+  "releaseId": "prototype-2026-07-29",
+  "version": "0.2.0",
+  "createdAt": "2026-07-29T02:30:00+02:00",
+  "defaultLocale": "it",
+  "locales": ["it", "es"],
+  "contentSource": "https://www.storiaolivetti.it/",
+  "rights": {
+    "status": "licensed-demo",
+    "holder": "Associazione Archivio Storico Olivetti",
+    "usageNotes": "Contenuti autorizzati dall'utente per il prototipo Olivetti Vivo."
+  },
+  "counts": {
+    "categories": 9,
+    "completeCategories": 1,
+    "previewCategories": 8,
+    "questions": 2,
+    "stories": 6,
+    "storyImages": 24,
+    "supportImages": 8
+  },
+  "mediaBase": "/media/storia/",
+  "fallbackMediaBase": "/media/"
+}
