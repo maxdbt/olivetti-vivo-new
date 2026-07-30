@@ -4200,6 +4200,15 @@ html:not([data-has-route-transition]) .explore-screen[data-motion='on'] .explore
     width: min(92vw, 163.556vh);
     height: min(92vh, 51.75vw);
   }
+
+  /* Ancora l'orb centrale al baricentro reale dei 9 nodi (48.45%, 52.09%
+     del box), non al centro geometrico: le famiglie hanno centri medi che
+     spostano il baricentro dell'anello di cerchi. Offset dal centro del box
+     (che coincide sempre col centro del viewport). */
+  .explore-screen .explore-center {
+    left: calc(50% - 0.0155 * min(92vw, 163.556vh));
+    top: calc(50% + 0.0209 * min(92vh, 51.75vw));
+  }
 }
 
 @media (max-width: 980px) {
