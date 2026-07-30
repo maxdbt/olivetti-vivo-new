@@ -4188,9 +4188,9 @@ html:not([data-has-route-transition]) .explore-screen[data-motion='on'] .explore
      i nodi vicini ai bordi (alto/basso) non vengono mai tagliati. I due
      layer condividono lo stesso box e restano allineati. */
   .explore-screen .explore-constellation {
+    inset: auto;
     top: 50%;
     left: 50%;
-    inset: auto;
     width: min(92vw, 163.556vh);
     height: min(92vh, 51.75vw);
     transform: translate(-50%, -50%);
