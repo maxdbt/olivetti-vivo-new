@@ -3,4 +3,7 @@ dist
 playwright-report
 test-results
 *.local
-.github/
+
+# Track CI workflows, ignore any other local .github content
+.github/*
+!.github/workflows/
