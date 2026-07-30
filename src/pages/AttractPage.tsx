@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import type { Locale } from '../data/types'
 import { copyFor } from '../data/ui'
+import { Starfield } from '../components/Starfield'
 
 interface AttractPageProps {
   locale: Locale
@@ -30,6 +31,7 @@ export function AttractPage({ locale, reducedMotion, onEnter }: AttractPageProps
       aria-labelledby="attract-title"
       data-motion={reducedMotion ? 'off' : 'on'}
     >
+      <Starfield animation={!reducedMotion} />
       <div className="attract-content">
         <p className="eyebrow">{c.demo}</p>
         <div className="attract-lockup">

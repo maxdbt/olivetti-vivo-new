@@ -366,10 +366,22 @@ main {
 /* Attract */
 
 .attract-screen {
+  position: relative;
   display: grid;
   min-height: 100vh;
   align-items: end;
-  background: #000000;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 40%, #1c1c1c 0%, #151515 60%, #0f0f0f 100%);
+}
+
+.starfield {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .attract-network {
@@ -3175,7 +3187,7 @@ html:not([data-has-route-transition]) .stories-screen[data-motion='on'] .story-c
 
 .attract-screen {
   align-items: initial;
-  background: #151515;
+  background: radial-gradient(120% 90% at 50% 40%, #1c1c1c 0%, #151515 60%, #0f0f0f 100%);
 }
 
 .attract-content {
