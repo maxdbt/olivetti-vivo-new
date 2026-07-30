@@ -44,10 +44,10 @@ export function StoryCard({ story, locale, index, transitionTarget = false, onOp
     <article
       className={`story-card story-card--${index + 1}`}
       style={{
-        '--story-x': `calc(50% + ${placement.x.toFixed(3)}vw)`,
-        '--story-y': `calc(51.8% + ${placement.y.toFixed(3)}vw)`,
-        '--story-width': 'clamp(360px, 43vw, 720px)',
-        '--story-height': 'clamp(110px, 13vw, 220px)',
+        '--story-x': `calc(50% + ${placement.x.toFixed(3)}vmin)`,
+        '--story-y': `calc(51.8% + ${placement.y.toFixed(3)}vmin)`,
+        '--story-width': 'clamp(300px, 43vmin, 720px)',
+        '--story-height': 'clamp(96px, 13vmin, 220px)',
         '--story-angle': `${placement.angle}deg`,
         '--story-counter-angle': `${-placement.angle}deg`,
         '--story-image-width': 'var(--story-width)',
