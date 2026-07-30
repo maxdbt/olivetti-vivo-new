@@ -4182,6 +4182,26 @@ html:not([data-has-route-transition]) .explore-screen[data-motion='on'] .explore
   }
 }
 
+@media (min-width: 981px) {
+  /* Esplora: tieni l'intera composizione (costellazione + nodi) dentro il
+     viewport a qualsiasi proporzione. Box 16:9 "contain" con margine, cosi'
+     i nodi vicini ai bordi (alto/basso) non vengono mai tagliati. I due
+     layer condividono lo stesso box e restano allineati. */
+  .explore-screen .explore-constellation {
+    top: 50%;
+    left: 50%;
+    inset: auto;
+    width: min(92vw, 163.556vh);
+    height: min(92vh, 51.75vw);
+    transform: translate(-50%, -50%);
+  }
+
+  .explore-screen .category-orbit {
+    width: min(92vw, 163.556vh);
+    height: min(92vh, 51.75vw);
+  }
+}
+
 @media (max-width: 980px) {
   .story-orbit__ellipse {
     top: -67vh;
