@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Header } from './components/Header'
 import { IdleWarning } from './components/IdleWarning'
+import { Starfield } from './components/Starfield'
 import { getCategory, getQuestion, getStory } from './data/content'
 import type { Locale } from './data/types'
 import { copyFor } from './data/ui'
@@ -204,6 +205,7 @@ export default function App() {
 
   return (
     <div className={`app ${reducedMotion ? 'app--reduced-motion' : ''} ${motionOverride === 'full' ? 'app--force-motion' : ''}`.trim()}>
+      <Starfield animation={!reducedMotion} />
       <a className="skip-link" href="#main-content">{c.skip}</a>
       <Header
         route={route}
