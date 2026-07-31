@@ -4419,6 +4419,10 @@ html[data-route-transition='question-bloom'] .app-header {
   height: 100%;
   mix-blend-mode: normal;
   backface-visibility: hidden;
+  /* Le schermate ora hanno sfondo trasparente (per lo starfield): durante la
+     transizione diamo agli snapshot un fondo opaco cosi' le pagine si muovono
+     come superfici solide. A transizione conclusa torna lo starfield. */
+  background: radial-gradient(120% 90% at 50% 40%, #1c1c1c 0%, #151515 60%, #0f0f0f 100%);
 }
 
 ::view-transition-old(page-stage) {

@@ -62,7 +62,9 @@ export default function App() {
   const [locale, setLocale] = useState<Locale>(() => (localStorage.getItem('olivetti-locale') === 'es' ? 'es' : 'it'))
   const [motionOverride, setMotionOverride] = useState<'reduce' | 'full' | null>(() => {
     const saved = localStorage.getItem('olivetti-motion')
-    return saved === 'reduce' || saved === 'full' ? saved : 'reduce'
+    // Default: nessun override -> segue prefers-reduced-motion del sistema
+    // (animazioni attive salvo che l'utente/OS chieda di ridurle).
+    return saved === 'reduce' || saved === 'full' ? saved : null
   })
   const [mediaPlaying, setMediaPlaying] = useState(false)
   const [lastQuestion, setLastQuestion] = useState(() => sessionStorage.getItem('olivetti-last-question') || DEFAULT_QUESTION)
