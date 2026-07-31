@@ -30,11 +30,11 @@ function orbitPlacement(
 ) {
   const effectiveAngle = angle + progress
   const radians = (effectiveAngle * Math.PI) / 180
-  const x = 45 + 62 * Math.cos(radians)
+  const x = 45 + 82 * Math.cos(radians)
   const centerY = -10 + 62 * Math.sin(radians)
   const y = kind === 'node'
     ? centerY
-    : -6 + 50 * Math.sin(radians) + verticalOffset
+    : -12 + 47 * Math.sin(radians) + verticalOffset
   const horizontalVisibility = Math.min(
     clamp((x + 10) / 12, 0, 1),
     clamp((110 - x) / 12, 0, 1)
