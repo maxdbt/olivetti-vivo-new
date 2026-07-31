@@ -3819,16 +3819,16 @@ html:not([data-has-route-transition]) .explore-screen[data-motion='on'] .explore
 }
 
 .story-orbit__question {
-  top: 2.2vh;
-  left: 42.2vw;
-  width: clamp(190px, 14.4vw, 250px);
-  padding: 28px;
+  top: 3vh;
+  left: 43.4vw;
+  width: clamp(148px, 10.6vw, 194px);
+  padding: 18px;
   z-index: 50;
 }
 
 .story-orbit__question > strong {
-  font-size: clamp(20px, 1.45vw, 28px);
-  line-height: 1;
+  font-size: clamp(14px, 1.02vw, 20px);
+  line-height: 1.04;
 }
 
 .story-orbit__story-node {
@@ -3863,15 +3863,15 @@ html:not([data-has-route-transition]) .explore-screen[data-motion='on'] .explore
 }
 
 .story-orbit-item--image {
-  width: clamp(190px, 18vw, 335px);
+  width: clamp(240px, 23vw, 440px);
 }
 
 .story-orbit-item--lead {
-  width: clamp(180px, 15vw, 285px);
+  width: clamp(200px, 17vw, 320px);
 }
 
 .story-orbit-item--primary {
-  width: clamp(225px, 20vw, 370px);
+  width: clamp(300px, 27vw, 500px);
 }
 
 .story-orbit-card__media {
@@ -3907,18 +3907,34 @@ html:not([data-has-route-transition]) .explore-screen[data-motion='on'] .explore
   font-size: 10px;
 }
 
-.story-orbit-card__caption h1 {
+.story-orbit-card__title {
   max-width: 100%;
-  font-size: clamp(22px, 1.55vw, 30px);
-  line-height: 0.96;
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(24px, 1.85vw, 36px);
+  font-weight: 700;
+  line-height: 1;
   overflow-wrap: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
 }
 
 .story-orbit-card__caption > p:not(.eyebrow) {
-  margin-top: 9px;
+  margin-top: 11px;
   color: #bcbcb8;
-  font-size: clamp(12px, 0.78vw, 15px);
-  line-height: 1.42;
+  font-size: clamp(13px, 0.92vw, 17px);
+  line-height: 1.45;
+}
+
+.story-orbit-card__body {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
 }
 
 .story-orbit-item .journey-meta {
@@ -3935,11 +3951,11 @@ html:not([data-has-route-transition]) .explore-screen[data-motion='on'] .explore
 }
 
 .story-orbit-card--body {
-  width: clamp(225px, 19vw, 350px);
+  width: clamp(290px, 25vw, 460px);
 }
 
 .story-orbit-card--body-rich {
-  width: clamp(280px, 24vw, 400px);
+  width: clamp(340px, 29vw, 520px);
 }
 
 .story-orbit-card--body-rich > .story-orbit-card__media > img {

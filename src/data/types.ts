@@ -31,6 +31,11 @@ export interface TimelineEntry {
   text: LocalizedText
 }
 
+export interface ImageCaption {
+  title: LocalizedText
+  description: LocalizedText
+}
+
 export interface Story {
   id: string
   categorySlugs: string[]
@@ -43,6 +48,7 @@ export interface Story {
   format: StoryFormat
   hero: string
   gallery?: string[]
+  imageCaptions?: ImageCaption[]
   transcript?: LocalizedText
   timeline?: TimelineEntry[]
   credit: LocalizedText

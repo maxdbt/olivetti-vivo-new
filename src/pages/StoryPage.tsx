@@ -105,7 +105,13 @@ export function StoryPage({
   const imageAt = (index: number) => images[index] ?? images[0] ?? story.hero
   const storyNodeTitle = story.title[locale].split(':')[0]
   const hasRichMedia = ['audio', 'video', 'timeline', 'gallery'].includes(story.format)
-  const [firstParagraph, ...remainingParagraphs] = story.paragraphs[locale]
+  const captionAt = (index: number) => {
+    const caption = story.imageCaptions?.[index]
+    return {
+      title: caption ? caption.title[locale] : c.imageTitlePlaceholder,
+      description: caption ? caption.description[locale] : c.imageBodyPlaceholder
+    }
+  }
   const setProgress = (next: number) => setOrbitProgress(clamp(next, 0, MAX_ORBIT_PROGRESS))
   const moveProgress = (delta: number) => {
     setOrbitProgress((current) => clamp(current + delta, 0, MAX_ORBIT_PROGRESS))
@@ -217,13 +223,8 @@ export function StoryPage({
               <img src={imageAt(2)} alt="" />
             </div>
             <figcaption className="story-orbit-card__caption">
-              <p className="eyebrow">{story.eyebrow[locale]}</p>
-              <h1 id="story-title" tabIndex={-1}>{story.title[locale]}</h1>
-              <p>{story.abstract[locale]}</p>
-              <div className="journey-meta">
-                <span>{c[story.format]}</span>
-                <span>{Math.max(1, Math.round(story.duration / 60))} {c.minutes}</span>
-              </div>
+              <h1 id="story-title" tabIndex={-1} className="story-orbit-card__title">{captionAt(2).title}</h1>
+              <p className="story-orbit-card__body">{captionAt(2).description}</p>
             </figcaption>
           </figure>
 
@@ -235,22 +236,21 @@ export function StoryPage({
               <img src={imageAt(3)} alt="" />
             </div>
             <figcaption className="story-orbit-card__caption">
-              <p className="eyebrow">{story.eyebrow[locale]}</p>
-              <blockquote>{story.quote[locale]}</blockquote>
+              <h3 className="story-orbit-card__title">{captionAt(3).title}</h3>
+              <p className="story-orbit-card__body">{captionAt(3).description}</p>
             </figcaption>
           </figure>
 
           <figure
-            className={`story-orbit-item story-orbit-card story-orbit-card--body story-orbit-item--image${hasRichMedia ? ' story-orbit-card--body-rich' : ''}`}
+            className="story-orbit-item story-orbit-card story-orbit-card--body story-orbit-item--image"
             style={copyPlacement.style}
           >
             <div className="story-orbit-card__media">
               <img src={imageAt(0)} alt="" />
             </div>
-            <figcaption className="story-orbit-card__caption story-orbit-card__caption--body">
-              {(hasRichMedia ? story.paragraphs[locale] : [firstParagraph]).map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+            <figcaption className="story-orbit-card__caption">
+              <h3 className="story-orbit-card__title">{captionAt(0).title}</h3>
+              <p className="story-orbit-card__body">{captionAt(0).description}</p>
             </figcaption>
           </figure>
 
@@ -282,8 +282,9 @@ export function StoryPage({
               <div className="story-orbit-card__media">
                 <img src={imageAt(1)} alt="" />
               </div>
-              <figcaption className="story-orbit-card__caption story-orbit-card__caption--body">
-                {remainingParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              <figcaption className="story-orbit-card__caption">
+                <h3 className="story-orbit-card__title">{captionAt(1).title}</h3>
+                <p className="story-orbit-card__body">{captionAt(1).description}</p>
               </figcaption>
             </figure>
           )}
